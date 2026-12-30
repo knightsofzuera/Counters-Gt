@@ -72,6 +72,7 @@ window.GT_COUNTERS_DATA = [
     "section": "LEYENDAS",
     "dc": true,
     "defense": "JABBA DC KRSANTAN",
+    "image": "./imagenes/personajes/jabbathehutt.png",
     "alert": "",
     "counters": [
       "-Cobb + Nebit + Carroñero.",
@@ -85,6 +86,7 @@ window.GT_COUNTERS_DATA = [
     "section": "LEYENDAS",
     "dc": false,
     "defense": "JABBA OMIS",
+    "image": "./imagenes/personajes/jabbathehutt.png",
     "alert": "",
     "counters": [
       "-SLKR. Stun Boushh. ⚠ Priorizar vs Kondo o Mando GL.",
@@ -97,6 +99,7 @@ window.GT_COUNTERS_DATA = [
     "section": "LEYENDAS",
     "dc": false,
     "defense": "JABBA + EMBO OMI",
+    "image": "./imagenes/personajes/jabbathehutt.png",
     "alert": "",
     "counters": [
       "-Rotta.",
@@ -112,6 +115,7 @@ window.GT_COUNTERS_DATA = [
     "section": "LEYENDAS",
     "dc": false,
     "defense": "JABBA",
+    "image": "./imagenes/personajes/jabbathehutt.png",
     "alert": "",
     "counters": [
       "-Aphra + IG90.",
@@ -125,7 +129,8 @@ window.GT_COUNTERS_DATA = [
   {
     "section": "LEYENDAS",
     "dc": false,
-    "defense": "JMK",
+    "defense": "JMK Kenobi",
+    "image": "./imagenes/personajes/globiwan.png",
     "alert": "",
     "counters": [
       "-JMK. Instakill CAT.",
@@ -140,7 +145,8 @@ window.GT_COUNTERS_DATA = [
   {
     "section": "LEYENDAS",
     "dc": true,
-    "defense": "JML DC JEDI LEIA",
+    "defense": "JML Luke DC JEDI LEIA",
+    "image": "./imagenes/personajes/luke_jml.png",
     "alert": "",
     "counters": [
       "-SEE + Wat + SI Sith + 2 Siths. Link JML y Jedi Cal.",
@@ -150,7 +156,8 @@ window.GT_COUNTERS_DATA = [
   {
     "section": "LEYENDAS",
     "dc": false,
-    "defense": "JML",
+    "defense": "JML Luke",
+    "image": "./imagenes/personajes/luke_jml.png",
     "alert": "",
     "counters": [
       "-SEE + Wat + Tanque Sith + Armera + Alfa Geo o Thrawn. Link JML y Jedi Leia.",
@@ -163,6 +170,7 @@ window.GT_COUNTERS_DATA = [
     "section": "LEYENDAS",
     "dc": true,
     "defense": "KONDO OMIS DC SM",
+    "image": "./imagenes/personajes/glhondo.png",
     "alert": "",
     "counters": [
       "-Jabba Omi DC Krsantan. Jabba Ulti en Vane/Silvo. Boba Cohete en SM/Brutus. A lo sumo es timeout con Kondo solo. 🌐 https://www.youtube.com/watch?v=lf5pnBnbyGo"
@@ -172,6 +180,7 @@ window.GT_COUNTERS_DATA = [
     "section": "LEYENDAS",
     "dc": true,
     "defense": "KONDO DC SM",
+    "image": "./imagenes/personajes/glhondo.png",
     "alert": "",
     "counters": [
       "-Cobb. Si se complica, dejar a Kondo solo y hacer timeout.",
@@ -185,6 +194,7 @@ window.GT_COUNTERS_DATA = [
     "section": "LEYENDAS",
     "dc": false,
     "defense": "KONDO OMIS",
+    "image": "./imagenes/personajes/glhondo.png",
     "alert": "",
     "counters": [
       "-JMK + Wat. Hab Circulo en CAT. Instakill Vane. 🌐 https://www.youtube.com/watch?v=fGTAUuiFsLU",
@@ -196,6 +206,7 @@ window.GT_COUNTERS_DATA = [
     "section": "LEYENDAS",
     "dc": false,
     "defense": "KONDO",
+    "image": "./imagenes/personajes/glhondo.png",
     "alert": "",
     "counters": [
       "-Cobb. Si se complica, dejar a Kondo solo y hacer timeout.",
@@ -212,6 +223,7 @@ window.GT_COUNTERS_DATA = [
     "section": "LEYENDAS",
     "dc": false,
     "defense": "LEIA",
+    "image": "./imagenes/personajes/leiaendor.png",
     "alert": "",
     "counters": [
       "-SLKR. Stun Drogan.",
@@ -254,6 +266,7 @@ window.GT_COUNTERS_DATA = [
     "section": "LEYENDAS",
     "dc": false,
     "defense": "MANDO GL",
+    "image": "./imagenes/personajes/tex.charui_glmandogrogu.webp",
     "alert": "",
     "counters": [
       "-SLKR.",
@@ -268,6 +281,7 @@ window.GT_COUNTERS_DATA = [
     "section": "LEYENDAS",
     "dc": false,
     "defense": "REY + BABY CAL/FULCRUM OMIS",
+    "image": "./imagenes/personajes/rey_tros.png",
     "alert": "",
     "counters": [
       "-JML. Instakill Baby Cal. 🌐 https://www.youtube.com/watch?v=Ho1y2xEfDFM",
@@ -281,6 +295,7 @@ window.GT_COUNTERS_DATA = [
     "section": "LEYENDAS",
     "dc": false,
     "defense": "REY",
+    "image": "./imagenes/personajes/rey_tros.png",
     "alert": "",
     "counters": [
       "-GAS.",
@@ -297,6 +312,7 @@ window.GT_COUNTERS_DATA = [
     "section": "LEYENDAS",
     "dc": false,
     "defense": "SEE",
+    "image": "./imagenes/personajes/espalpatine_pre.png",
     "alert": "",
     "counters": [
       "-Maz. ⚠️ Si esta Wat no.",
@@ -308,6 +324,7 @@ window.GT_COUNTERS_DATA = [
     "section": "LEYENDAS",
     "dc": false,
     "defense": "SLKR",
+    "image": "./imagenes/personajes/kyloren_tros.png",
     "alert": "",
     "counters": [
       "-Bane.",
@@ -319,6 +336,7 @@ window.GT_COUNTERS_DATA = [
     "section": "EQUIPOS",
     "dc": false,
     "defense": "APHRA",
+    "image": "./imagenes/personajes/doctoraphra.png",
     "alert": "",
     "counters": [
       "-Cassian.",
@@ -347,6 +365,7 @@ window.GT_COUNTERS_DATA = [
     "section": "EQUIPOS",
     "dc": false,
     "defense": "BAYLAN",
+    "image": "./imagenes/personajes/baylanskoll.png",
     "alert": "",
     "counters": [
       "-CLS.",
@@ -361,6 +380,7 @@ window.GT_COUNTERS_DATA = [
     "section": "EQUIPOS",
     "dc": false,
     "defense": "BOBA PANZA OMI",
+    "image": "./imagenes/personajes/bobafettold.png",
     "alert": "",
     "counters": [
       "-Aphra + IG90.",
@@ -373,6 +393,7 @@ window.GT_COUNTERS_DATA = [
     "section": "EQUIPOS",
     "dc": false,
     "defense": "BKM",
+    "image": "./imagenes/personajes/mandalorbokatan.png",
     "alert": "",
     "counters": [
       "-Veers.",
@@ -387,6 +408,7 @@ window.GT_COUNTERS_DATA = [
     "section": "EQUIPOS",
     "dc": true,
     "defense": "BSI DC KX",
+    "image": "./imagenes/personajes/majorpartagaz.png",
     "alert": "",
     "counters": [
       "-Fenix Omi.",
@@ -400,6 +422,7 @@ window.GT_COUNTERS_DATA = [
     "section": "EQUIPOS",
     "dc": true,
     "defense": "CARSON DC",
+    "image": "./imagenes/personajes/tex.charui_carsonteva.png",
     "alert": "",
     "counters": [
       "-Windu.",
@@ -416,6 +439,7 @@ window.GT_COUNTERS_DATA = [
     "section": "EQUIPOS",
     "dc": false,
     "defense": "CASSIAN + CINTA OMI",
+    "image": "./imagenes/personajes/cassianundercover.png",
     "alert": "",
     "counters": [
       "-GAS.",
@@ -430,6 +454,7 @@ window.GT_COUNTERS_DATA = [
     "section": "EQUIPOS",
     "dc": true,
     "defense": "CLS DC SK LUKE",
+    "image": "./imagenes/personajes/lukebespin.png",
     "alert": "",
     "counters": [
       "-Cassian.",
@@ -445,6 +470,7 @@ window.GT_COUNTERS_DATA = [
     "section": "EQUIPOS",
     "dc": true,
     "defense": "DJJ DC",
+    "image": "./imagenes/personajes/tex.charui_darthjarjar.webp",
     "alert": "",
     "counters": [
       "-Maz.",
@@ -456,6 +482,7 @@ window.GT_COUNTERS_DATA = [
     "section": "EQUIPOS",
     "dc": false,
     "defense": "DJJ + RONIN OMI",
+    "image": "./imagenes/personajes/tex.charui_darthjarjar.webp",
     "alert": "",
     "counters": [
       "-Mando GL.",
@@ -466,6 +493,7 @@ window.GT_COUNTERS_DATA = [
     "section": "EQUIPOS",
     "dc": false,
     "defense": "DJJ",
+    "image": "./imagenes/personajes/tex.charui_darthjarjar.webp",
     "alert": "",
     "counters": [
       "-Maz.",
@@ -476,6 +504,7 @@ window.GT_COUNTERS_DATA = [
     "section": "EQUIPOS",
     "dc": false,
     "defense": "DTMG OMI",
+    "image": "./imagenes/personajes/moffgideons3.png",
     "alert": "",
     "counters": [
       "-BKM.",
@@ -489,6 +518,7 @@ window.GT_COUNTERS_DATA = [
     "section": "EQUIPOS",
     "dc": false,
     "defense": "DTMG",
+    "image": "./imagenes/personajes/moffgideons3.png",
     "alert": "",
     "counters": [
       "-Raddus.",
@@ -501,6 +531,7 @@ window.GT_COUNTERS_DATA = [
     "section": "EQUIPOS",
     "dc": true,
     "defense": "EMBO KEIBU DC",
+    "image": "./imagenes/personajes/tex.charui_emboandkeibu.webp",
     "alert": "🚨 Si Embo Keibu tiene Omi, usar LV o SEE + Bane.",
     "counters": [
       "-Boba Panza.",
@@ -519,6 +550,7 @@ window.GT_COUNTERS_DATA = [
     "section": "EQUIPOS",
     "dc": false,
     "defense": "EXTRAÑO + MAUL ARAÑA OMI",
+    "image": "./imagenes/personajes/stranger.png",
     "alert": "",
     "counters": [
       "-Satele. Focus SK y luego Visas (para evitar que lo reviva). 🌐 https://www.youtube.com/watch?v=ajw_83qnUeU",
@@ -532,6 +564,7 @@ window.GT_COUNTERS_DATA = [
     "section": "EQUIPOS",
     "dc": false,
     "defense": "EXTRAÑO",
+    "image": "./imagenes/personajes/stranger.png",
     "alert": "",
     "counters": [
       "-Mando GL.",
@@ -542,6 +575,7 @@ window.GT_COUNTERS_DATA = [
     "section": "EQUIPOS",
     "dc": false,
     "defense": "GAS",
+    "image": "./imagenes/personajes/generalanakin.png",
     "alert": "",
     "counters": [
       "-CLS.",
@@ -554,6 +588,7 @@ window.GT_COUNTERS_DATA = [
     "section": "EQUIPOS",
     "dc": false,
     "defense": "GEOS OMI",
+    "image": "./imagenes/personajes/geonosian_broodalpha.png",
     "alert": "",
     "counters": [
       "-Veers.",
@@ -570,6 +605,7 @@ window.GT_COUNTERS_DATA = [
     "section": "EQUIPOS",
     "dc": true,
     "defense": "GG OMI DC B1",
+    "image": "./imagenes/personajes/geonosian_broodalpha.png",
     "alert": "",
     "counters": [
       "-Rotta.",
@@ -588,6 +624,7 @@ window.GT_COUNTERS_DATA = [
     "section": "EQUIPOS",
     "dc": false,
     "defense": "GG OMI",
+    "image": "./imagenes/personajes/geonosian_broodalpha.png",
     "alert": "",
     "counters": [
       "-GAS.",
@@ -607,6 +644,7 @@ window.GT_COUNTERS_DATA = [
     "section": "EQUIPOS",
     "dc": false,
     "defense": "GUNGAN + NASS/FALANGE OMIS",
+    "image": "./imagenes/personajes/bossnass.png",
     "alert": "",
     "counters": [
       "-JML. Instakill post Escudo en JJB o Nass.",
@@ -621,6 +659,7 @@ window.GT_COUNTERS_DATA = [
     "section": "EQUIPOS",
     "dc": false,
     "defense": "GUNGAN + NASS OMI",
+    "image": "./imagenes/personajes/bossnass.png",
     "alert": "",
     "counters": [
       "-Satele. ⚠ Priorizar vs Extraño.",
@@ -636,6 +675,7 @@ window.GT_COUNTERS_DATA = [
     "section": "EQUIPOS",
     "dc": false,
     "defense": "GUNGAN",
+    "image": "./imagenes/personajes/bossnass.png",
     "alert": "",
     "counters": [
       "-Fenix.",
@@ -648,6 +688,7 @@ window.GT_COUNTERS_DATA = [
     "section": "EQUIPOS",
     "dc": true,
     "defense": "JKL DC JEDI MARA",
+    "image": "./imagenes/personajes/luke_jediknight.png",
     "alert": "",
     "counters": [
       "-Madres.",
@@ -661,6 +702,7 @@ window.GT_COUNTERS_DATA = [
     "section": "EQUIPOS",
     "dc": false,
     "defense": "KB OMI + WINDU OLD OMI",
+    "image": "./imagenes/personajes/kelleranbeq.png",
     "alert": "",
     "counters": [
       "-SEE + Wat + Siths.",
@@ -673,6 +715,7 @@ window.GT_COUNTERS_DATA = [
     "section": "EQUIPOS",
     "dc": false,
     "defense": "KB OMI",
+    "image": "./imagenes/personajes/kelleranbeq.png",
     "alert": "",
     "counters": [
       "-Malgus.",
@@ -687,6 +730,7 @@ window.GT_COUNTERS_DATA = [
     "section": "EQUIPOS",
     "dc": false,
     "defense": "MADRES OMIS",
+    "image": "./imagenes/personajes/greatmothers.png",
     "alert": "",
     "counters": [
       "-Drevan Lead.",
@@ -705,6 +749,7 @@ window.GT_COUNTERS_DATA = [
     "section": "EQUIPOS",
     "dc": false,
     "defense": "MADRES",
+    "image": "./imagenes/personajes/greatmothers.png",
     "alert": "",
     "counters": [
       "-Malgus.",
@@ -720,6 +765,7 @@ window.GT_COUNTERS_DATA = [
     "section": "EQUIPOS",
     "dc": false,
     "defense": "PALPA + MARA OMI",
+    "image": "./imagenes/personajes/palpatineemperor.png",
     "alert": "",
     "counters": [
       "-CLS.",
@@ -734,6 +780,7 @@ window.GT_COUNTERS_DATA = [
     "section": "EQUIPOS",
     "dc": false,
     "defense": "QA + MQG/WINDU OMIS",
+    "image": "./imagenes/personajes/queenamidala.png",
     "alert": "",
     "counters": [
       "-Mando GL. ⚠ Priorizar vs LV.",
@@ -746,6 +793,7 @@ window.GT_COUNTERS_DATA = [
     "section": "EQUIPOS",
     "dc": false,
     "defense": "QA + MQG OMI",
+    "image": "./imagenes/personajes/queenamidala.png",
     "alert": "",
     "counters": [
       "-GAS.",
@@ -759,6 +807,7 @@ window.GT_COUNTERS_DATA = [
     "section": "EQUIPOS",
     "dc": false,
     "defense": "QA",
+    "image": "./imagenes/personajes/queenamidala.png",
     "alert": "",
     "counters": [
       "-Madres.",
@@ -770,6 +819,7 @@ window.GT_COUNTERS_DATA = [
     "section": "EQUIPOS",
     "dc": false,
     "defense": "REVA + GI TRIPLE OMI",
+    "image": "./imagenes/personajes/thirdsister.png",
     "alert": "",
     "counters": [
       "-Rotta.",
@@ -784,6 +834,7 @@ window.GT_COUNTERS_DATA = [
     "section": "EQUIPOS",
     "dc": false,
     "defense": "REVA + GI OMI",
+    "image": "./imagenes/personajes/thirdsister.png",
     "alert": "",
     "counters": [
       "-Malgus.",
@@ -797,6 +848,7 @@ window.GT_COUNTERS_DATA = [
     "section": "EQUIPOS",
     "dc": false,
     "defense": "TRENCH OMIS",
+    "image": "./imagenes/personajes/admiraltrench.png",
     "alert": "",
     "counters": [
       "-GAS.",
@@ -811,6 +863,7 @@ window.GT_COUNTERS_DATA = [
     "section": "EQUIPOS",
     "dc": false,
     "defense": "WINDU OMI",
+    "image": "./imagenes/personajes/jedimastermacewindu.png",
     "alert": "",
     "counters": [
       "-Malgus.",
