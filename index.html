@@ -58,8 +58,8 @@
 
     .toolbar {
       display: grid;
-      grid-template-columns: 2fr repeat(3, minmax(160px, 1fr)) auto;
-      gap: 10px;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
       background: var(--bg-card);
       backdrop-filter: blur(8px);
       border: 1px solid var(--border);
@@ -68,10 +68,9 @@
       margin-bottom: 20px;
       align-items: center;
     }
-    @media (max-width: 980px) { .toolbar { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 560px) { .toolbar { grid-template-columns: 1fr; } }
 
-    input, select {
+    input {
       width: 100%;
       background: var(--bg-input);
       color: var(--text-main);
@@ -80,7 +79,7 @@
       padding: 9px 11px;
       font-size: 0.88rem;
     }
-    input:focus, select:focus { outline: none; border-color: var(--neon-cyan); }
+    input:focus { outline: none; border-color: var(--neon-cyan); }
 
     .stats { font-size: 0.84rem; color: var(--neon-cyan); font-weight: 700; white-space: nowrap; padding: 0 6px; }
 
@@ -216,20 +215,6 @@
 
   <div class="toolbar">
     <input id="q" type="text" placeholder="Buscar defensa por título..." oninput="render()">
-    <select id="fSection" onchange="render()">
-      <option value="ALL">Todas las secciones</option>
-    </select>
-    <select id="fTag" onchange="render()">
-      <option value="ALL">Todos los filtros</option>
-      <option value="DC">Con Datacron (📦)</option>
-      <option value="VIDEO">Con vídeo (🌐)</option>
-      <option value="ALERT">Con avisos (⚠ / 🚨)</option>
-      <option value="PENDING">Falta probar (🟨)</option>
-    </select>
-    <select id="fSort" onchange="render()">
-      <option value="ORDER">Orden original</option>
-      <option value="ALPHA">A–Z por defensa</option>
-    </select>
     <div class="stats" id="stats">0 defensas</div>
   </div>
 
@@ -258,7 +243,6 @@
   }
 
   const hasVideo = it => it.counters.some(c => /https?:\/\//.test(c));
-  const hasAlert = it => Boolean(it.alert) || it.counters.some(c => /[⚠🚨]/.test(c));
   const hasPending = it => it.counters.some(c => /🟨/.test(c));
 
   function getAvatarsHtml(it) {
@@ -273,18 +257,11 @@
     return imgs ? `<div class="char-ring">${imgs}</div>` : "";
   }
 
-  function initHeaderAndFilters() {
+  function initHeader() {
     if (meta.guild) document.getElementById("guildName").textContent = meta.guild;
     if (meta.updatedAt) {
       document.getElementById("metaSub").textContent = `Solo consulta · Actualizado: ${meta.updatedAt}`;
     }
-    const sel = document.getElementById("fSection");
-    SECTIONS.forEach(sec => {
-      const opt = document.createElement("option");
-      opt.value = sec;
-      opt.textContent = sec;
-      sel.appendChild(opt);
-    });
   }
 
   function render() {
@@ -302,29 +279,16 @@
     }
 
     const q = document.getElementById("q").value.trim().toLowerCase();
-    const fSec = document.getElementById("fSection").value;
-    const fTag = document.getElementById("fTag").value;
-    const fSort = document.getElementById("fSort").value;
 
-    let list = items.filter(it => {
-      if (fSec !== "ALL" && it.section !== fSec) return false;
-      if (fTag === "DC" && !it.dc) return false;
-      if (fTag === "VIDEO" && !hasVideo(it)) return false;
-      if (fTag === "ALERT" && !hasAlert(it)) return false;
-      if (fTag === "PENDING" && !hasPending(it)) return false;
+    const list = items.filter(it => {
       if (!q) return true;
       return (it.defense || "").toLowerCase().includes(q);
     });
 
-    if (fSort === "ALPHA") {
-      list = [...list].sort((a, b) => a.defense.localeCompare(b.defense, "es"));
-    }
-
     document.getElementById("stats").textContent = `${list.length} defensas`;
     main.innerHTML = "";
 
-    const sectionsToRender = fSec === "ALL" ? SECTIONS : [fSec];
-    sectionsToRender.forEach(sec => {
+    SECTIONS.forEach(sec => {
       const group = list.filter(it => it.section === sec);
       if (!group.length) return;
 
@@ -367,11 +331,11 @@
     });
 
     if (!main.innerHTML) {
-      main.innerHTML = `<p style="color:var(--text-muted);text-align:center;padding:30px;">No hay resultados con esos filtros.</p>`;
+      main.innerHTML = `<p style="color:var(--text-muted);text-align:center;padding:30px;">No hay resultados para esa búsqueda.</p>`;
     }
   }
 
-  initHeaderAndFilters();
+  initHeader();
   render();
 </script>
 </body>
