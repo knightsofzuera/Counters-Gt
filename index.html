@@ -215,7 +215,7 @@
   </header>
 
   <div class="toolbar">
-    <input id="q" type="text" placeholder="Buscar defensa, counter, nota, YouTube, 🟨..." oninput="render()">
+    <input id="q" type="text" placeholder="Buscar defensa por título..." oninput="render()">
     <select id="fSection" onchange="render()">
       <option value="ALL">Todas las secciones</option>
     </select>
@@ -313,7 +313,7 @@
       if (fTag === "ALERT" && !hasAlert(it)) return false;
       if (fTag === "PENDING" && !hasPending(it)) return false;
       if (!q) return true;
-      return [it.section, it.defense, it.alert, ...it.counters].join(" ").toLowerCase().includes(q);
+      return (it.defense || "").toLowerCase().includes(q);
     });
 
     if (fSort === "ALPHA") {
