@@ -227,7 +227,8 @@ window.GT_COUNTERS_DATA = [
   {
     "section": "LEYENDAS",
     "dc": false,
-    "defense": "LV + CLON DISFRAZADO OMI",
+    "defense": "Lord Vader + CLON DISFRAZADO OMI",
+    "image": "./imagenes/personajes/lordvader.png",
     "alert": "",
     "counters": [
       "-JML. Instakill Appo. Focus Disfraz, CX, Scorch, LV. JML Esp 1 en LV para incrementar cooldowns.",
@@ -239,7 +240,8 @@ window.GT_COUNTERS_DATA = [
   {
     "section": "LEYENDAS",
     "dc": false,
-    "defense": "LV",
+    "defense": "Lord Vader",
+    "image": "./imagenes/personajes/lordvader.png",
     "alert": "",
     "counters": [
       "-SEE + Bane. Link en Appo y Disfraz.",
