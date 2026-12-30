@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editor Counters GT · Knights of Zuera</title>
+  <style>
+    :root {
+      --bg: #060e1a;
+      --card: rgba(11, 25, 45, 0.92);
+      --input: #050c16;
+      --border: #1b4670;
+      --cyan: #22d3ee;
+      --purple: #b84dff;
+      --blue: #2aa8ff;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    body {
+      margin: 0;
+      padding: 20px;
+      min-height: 100vh;
+      background:
+        linear-gradient(180deg, rgba(6, 14, 26, 0.86), rgba(6, 14, 26, 0.92)),
+        url("./imagenes/fondo.jpg") center center / cover fixed no-repeat,
+        var(--bg);
+      color: var(--text);
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 340px 1fr; gap: 16px; }
+    @media (max-width: 860px) { .wrap { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--card);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    h1 { margin: 0 0 12px; font-size: 1.25rem; color: var(--cyan); }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    button {
+      background: #102d4d;
+      color: #fff;
+      border: 1px solid var(--blue);
+      border-radius: 7px;
+      padding: 8px 11px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { border-color: var(--cyan); }
+    .btn-green { background: #103522; border-color: var(--green); }
+    .btn-amber { background: #3b2608; border-color: var(--amber); }
+    .btn-red { background: #3f1217; border-color: var(--red); }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--input);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 8px 10px;
+      font-size: 0.9rem;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--cyan); }
+
+    label { display: block; font-size: 0.78rem; color: var(--muted); margin: 10px 0 4px; }
+    .list { max-height: 72vh; overflow: auto; display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+    .item-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--input);
+      border: 1px solid rgba(27, 70, 112, 0.6);
+      padding: 8px 10px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .item-btn.active { border-color: var(--cyan); background: #0e243f; }
+    .small { font-size: 0.72rem; color: var(--muted); white-space: nowrap; }
+
+    .line-row { display: flex; gap: 6px; margin-bottom: 6px; }
+    .line-row input { flex: 1; }
+
+    .img-picker {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 12px;
+      align-items: center;
+      background: rgba(5, 12, 22, 0.72);
+      border: 1px solid rgba(27, 70, 112, 0.7);
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .preview-box {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 2.5px solid var(--cyan);
+      box-shadow: 0 0 10px rgba(34, 211, 238, 0.35);
+      background: #040912;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.68rem;
+      color: var(--muted);
+      text-align: center;
+      margin: 0 auto;
+    }
+    .preview-box.is-dc {
+      border-color: var(--purple);
+      box-shadow: 0 0 10px rgba(184, 77, 255, 0.45);
+    }
+    .preview-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .img-controls { display: flex; flex-direction: column; gap: 6px; }
+    .img-buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+    .status-note { font-size: 0.78rem; color: var(--muted); margin-top: 8px; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <aside class="panel">
+    <h1>Editor GT</h1>
+    <div class="bar">
+      <button class="btn-green" type="button" onclick="newDefense()">+ Enemigo</button>
+      <button class="btn-amber" type="button" onclick="downloadJS()">Descargar counters-gt.js</button>
+      <button type="button" onclick="saveDirect()">Guardar directo</button>
+    </div>
+    <input id="search" placeholder="Filtrar enemigo..." oninput="renderList()">
+    <div id="list" class="list"></div>
+  </aside>
+
+  <main class="panel">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+      <h2 id="formTitle" style="margin:0; font-size:1.05rem; color:var(--cyan);">Selecciona o crea un enemigo</h2>
+      <button class="btn-red" type="button" onclick="deleteCurrent()">Borrar enemigo</button>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+      <div>
+        <label for="fSection">Sección</label>
+        <select id="fSection">
+          <option value="LEYENDAS">LEYENDAS</option>
+          <option value="EQUIPOS">EQUIPOS</option>
+        </select>
+      </div>
+      <div>
+        <label for="fDC">Datacron (etiqueta DC)</label>
+        <select id="fDC" onchange="syncPreviewRing()">
+          <option value="false">No</option>
+          <option value="true">Sí (DC)</option>
+        </select>
+      </div>
+    </div>
+
+    <label for="fDefense">Nombre del enemigo / defensa</label>
+    <input id="fDefense" placeholder="Ej. AHSOKA OMIS DC PADAWAN SABINE">
+
+    <label for="fImage">Imagen del personaje (opcional, estilo redondo)</label>
+    <div class="img-picker">
+      <div class="preview-box" id="previewBox">Sin img</div>
+      <div class="img-controls">
+        <input id="fImage" placeholder="./imagenes/personajes/ahsoka.jpg" oninput="updatePreview(this.value)">
+        <div class="img-buttons">
+          <button type="button" onclick="document.getElementById('fileImg').click()">Elegir archivo…</button>
+          <button type="button" onclick="pickFolderImages()">Carpeta imágenes…</button>
+          <button type="button" class="btn-red" onclick="clearImage()">Quitar</button>
+        </div>
+        <select id="folderImgSelect" style="display:none" onchange="selectFolderImage(this.value)"></select>
+        <input id="fileImg" type="file" accept="image/*" style="display:none" onchange="onFileSelected(event)">
+      </div>
+    </div>
+
+    <label for="fAlert">Aviso superior (opcional)</label>
+    <input id="fAlert" placeholder="Ej. 🚨 Si Embo Keibu tiene Omi...">
+
+    <label>Líneas de counters (una fila por counter)</label>
+    <div id="linesBox"></div>
+    <button type="button" style="margin-top:6px;" onclick="addLine('')">+ Añadir línea de counter</button>
+
+    <div class="bar" style="margin-top:16px;">
+      <button class="btn-green" type="button" onclick="applyForm()">Aplicar cambios a la lista</button>
+    </div>
+    <div class="status-note" id="statusNote">Listo para editar.</div>
+  </main>
+</div>
+
+<script src="./counters-gt.js"></script>
+<script>
+  const meta = window.GT_COUNTERS_META || { guild: "Knights of Zuera", sections: ["LEYENDAS", "EQUIPOS"] };
+  let data = Array.isArray(window.GT_COUNTERS_DATA) ? structuredClone(window.GT_COUNTERS_DATA) : [];
+  let currentIndex = data.length ? 0 : -1;
+  let fileHandle = null;
+  let previewObjectUrl = null;
+  let folderHandles = {};
+
+  function escapeHtml(s) {
+    const d = document.createElement("div");
+    d.textContent = s || "";
+    return d.innerHTML;
+  }
+
+  function setStatus(msg) {
+    document.getElementById("statusNote").textContent = msg;
+  }
+
+  function syncPreviewRing() {
+    const isDC = document.getElementById("fDC").value === "true";
+    document.getElementById("previewBox").classList.toggle("is-dc", isDC);
+  }
+
+  function renderList() {
+    const q = document.getElementById("search").value.trim().toLowerCase();
+    const box = document.getElementById("list");
+    box.innerHTML = "";
+    data.forEach((it, idx) => {
+      const hay = `${it.section} ${it.defense}`.toLowerCase();
+      if (q && !hay.includes(q)) return;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "item-btn" + (idx === currentIndex ? " active" : "");
+      btn.innerHTML = `<span>${it.dc ? "📦 " : ""}${escapeHtml(it.defense)}</span><span class="small">${escapeHtml(it.section || "")}</span>`;
+      btn.onclick = () => loadForm(idx);
+      box.appendChild(btn);
+    });
+  }
+
+  function updatePreview(src, isObjectUrl = false) {
+    const box = document.getElementById("previewBox");
+    if (previewObjectUrl && !isObjectUrl) {
+      URL.revokeObjectURL(previewObjectUrl);
+      previewObjectUrl = null;
+    }
+    syncPreviewRing();
+    const clean = (src || "").trim();
+    if (!clean) {
+      box.innerHTML = "Sin img";
+      return;
+    }
+    box.innerHTML = `<img src="${escapeHtml(clean)}" alt="Vista previa" onerror="this.parentElement.textContent='No hallada'">`;
+  }
+
+  function clearImage() {
+    document.getElementById("fImage").value = "";
+    document.getElementById("folderImgSelect").value = "";
+    updatePreview("");
+  }
+
+  function onFileSelected(e) {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    if (previewObjectUrl) URL.revokeObjectURL(previewObjectUrl);
+    previewObjectUrl = URL.createObjectURL(file);
+    updatePreview(previewObjectUrl, true);
+
+    const suggested = `./imagenes/personajes/${file.name}`;
+    document.getElementById("fImage").value = suggested;
+    setStatus(`Vista previa cargada. Verifica que el archivo exista en ${suggested}.`);
+    e.target.value = "";
+  }
+
+  async function pickFolderImages() {
+    if (!window.showDirectoryPicker) {
+      alert("Tu navegador no permite explorar carpetas; usa 'Elegir archivo…'.");
+      return;
+    }
+    try {
+      const dirHandle = await window.showDirectoryPicker();
+      folderHandles = {};
+      const names = [];
+      for await (const [name, handle] of dirHandle.entries()) {
+        if (handle.kind === "file" && /\.(png|jpe?g|webp|gif)$/i.test(name)) {
+          folderHandles[name] = handle;
+          names.push(name);
+        }
+      }
+      names.sort((a, b) => a.localeCompare(b, "es"));
+      const sel = document.getElementById("folderImgSelect");
+      sel.innerHTML = `<option value="">-- Seleccionar de la carpeta (${names.length}) --</option>` +
+        names.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join("");
+      sel.style.display = names.length ? "block" : "none";
+      if (!names.length) setStatus("No se encontraron imágenes en esa carpeta.");
+    } catch (err) {
+      if (err.name !== "AbortError") setStatus("No se pudo abrir la carpeta.");
+    }
+  }
+
+  async function selectFolderImage(name) {
+    if (!name) return;
+    const relPath = `./imagenes/personajes/${name}`;
+    document.getElementById("fImage").value = relPath;
+    const handle = folderHandles[name];
+    if (handle) {
+      const file = await handle.getFile();
+      if (previewObjectUrl) URL.revokeObjectURL(previewObjectUrl);
+      previewObjectUrl = URL.createObjectURL(file);
+      updatePreview(previewObjectUrl, true);
+    } else {
+      updatePreview(relPath);
+    }
+  }
+
+  function addLine(value = "") {
+    const row = document.createElement("div");
+    row.className = "line-row";
+    row.innerHTML = `<input value="${escapeHtml(value)}" placeholder="-Equipo counter. 🌐 https://..."><button class="btn-red" type="button" onclick="this.parentElement.remove()">✕</button>`;
+    document.getElementById("linesBox").appendChild(row);
+  }
+
+  function loadForm(idx) {
+    currentIndex = idx;
+    const it = data[idx];
+    if (!it) return;
+    document.getElementById("formTitle").textContent = `Editando: ${it.defense}`;
+    document.getElementById("fSection").value = it.section || "LEYENDAS";
+    document.getElementById("fDC").value = String(Boolean(it.dc));
+    document.getElementById("fDefense").value = it.defense || "";
+    const currentImg = it.image || (Array.isArray(it.images) ? it.images[0] : "") || "";
+    document.getElementById("fImage").value = currentImg;
+    document.getElementById("folderImgSelect").value = "";
+    updatePreview(currentImg);
+    document.getElementById("fAlert").value = it.alert || "";
+    const linesBox = document.getElementById("linesBox");
+    linesBox.innerHTML = "";
+    (it.counters || []).forEach(c => addLine(c));
+    renderList();
+  }
+
+  function newDefense() {
+    data.unshift({
+      section: "LEYENDAS",
+      dc: false,
+      defense: "NUEVO ENEMIGO",
+      image: "",
+      alert: "",
+      counters: ["-Counter 1."]
+    });
+    loadForm(0);
+    setStatus("Nuevo enemigo añadido arriba. Recuerda pulsar 'Aplicar cambios a la lista'.");
+  }
+
+  function applyForm() {
+    if (currentIndex < 0) return;
+    const counters = [...document.querySelectorAll("#linesBox input")]
+      .map(i => i.value.trim())
+      .filter(Boolean);
+    const prev = data[currentIndex] || {};
+    const imgVal = document.getElementById("fImage").value.trim();
+
+    const updated = {
+      section: document.getElementById("fSection").value,
+      dc: document.getElementById("fDC").value === "true",
+      defense: document.getElementById("fDefense").value.trim() || "SIN NOMBRE",
+      image: imgVal,
+      alert: document.getElementById("fAlert").value.trim(),
+      counters
+    };
+    if (Array.isArray(prev.images) && prev.images.length) {
+      updated.images = prev.images;
+    }
+
+    data[currentIndex] = updated;
+    renderList();
+    loadForm(currentIndex);
+    setStatus("Cambios aplicados en memoria. Guarda o descarga counters-gt.js para publicarlos.");
+  }
+
+  function deleteCurrent() {
+    if (currentIndex < 0) return;
+    if (!confirm("¿Borrar este enemigo?")) return;
+    data.splice(currentIndex, 1);
+    currentIndex = data.length ? 0 : -1;
+    renderList();
+    if (currentIndex >= 0) loadForm(currentIndex);
+    setStatus("Enemigo eliminado en memoria.");
+  }
+
+  function buildJSContent() {
+    const today = new Date().toISOString().slice(0, 10);
+    const outMeta = { ...meta, updatedAt: today, sections: ["LEYENDAS", "EQUIPOS"] };
+    return `window.GT_COUNTERS_META = ${JSON.stringify(outMeta, null, 2)};\n\nwindow.GT_COUNTERS_DATA = ${JSON.stringify(data, null, 2)};\n`;
+  }
+
+  function downloadJS() {
+    const blob = new Blob([buildJSContent()], { type: "application/javascript;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "counters-gt.js";
+    a.click();
+    setStatus("Descargado counters-gt.js. Reemplaza el archivo junto a index.html.");
+  }
+
+  async function saveDirect() {
+    if (!window.showSaveFilePicker) {
+      alert("Tu navegador no soporta guardado directo; usa 'Descargar counters-gt.js'.");
+      return;
+    }
+    try {
+      if (!fileHandle) {
+        fileHandle = await window.showSaveFilePicker({
+          suggestedName: "counters-gt.js",
+          types: [{ description: "JavaScript", accept: { "application/javascript": [".js"] } }]
+        });
+      }
+      const writable = await fileHandle.createWritable();
+      await writable.write(buildJSContent());
+      await writable.close();
+      setStatus("counters-gt.js guardado directamente.");
+    } catch (e) {
+      if (e.name !== "AbortError") setStatus("No se pudo guardar directamente.");
+    }
+  }
+
+  renderList();
+  if (currentIndex >= 0) loadForm(currentIndex);
+</script>
+</body>
+</html>
